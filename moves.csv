@@ -1,0 +1,593 @@
+name,type
+Icicle Crash,Ice
+Worry Seed,Grass
+Psystrike,Psychic
+Tera Blast,Normal
+Pluck,Flying
+Miracle Eye,Psychic
+Dizzy Punch,Normal
+Spore,Grass
+Wild Charge,Electric
+Hydro Cannon,Water
+Yawn,Normal
+Dream Eater,Psychic
+Embargo,Dark
+Bullet Seed,Grass
+Soak,Water
+Poison Gas,Poison
+Payback,Dark
+Belch,Poison
+Outrage,Dragon
+Hammer Arm,Fighting
+Flash,Normal
+Sky Attack,Flying
+Rock Smash,Fighting
+Giga Drain,Grass
+Autotomize,Steel
+Mind Reader,Normal
+Surf,Water
+Metal Sound,Steel
+Speed Swap,Psychic
+Frost Breath,Ice
+Bestow,Normal
+Shadow Ball,Ghost
+Hyper Beam,Normal
+Zap Cannon,Electric
+Double Hit,Normal
+Aurora Beam,Ice
+Stealth Rock,Rock
+Octazooka,Water
+Dark Pulse,Dark
+Dragon Cheer,Dragon
+Skill Swap,Psychic
+Revenge,Fighting
+Ominous Wind,Ghost
+Phantom Force,Ghost
+Leer,Normal
+Strength Sap,Grass
+Super Fang,Normal
+Corrosive Gas,Poison
+Whirlpool,Water
+Sunny Day,Fire
+Water Gun,Water
+Rollout,Rock
+Power Up Punch,Fighting
+Misty Explosion,Fairy
+Rage Fist,Ghost
+Vice Grip,Normal
+Astonish,Ghost
+Infestation,Bug
+Taunt,Dark
+Defense Curl,Normal
+Freeze Dry,Ice
+Brine,Water
+Heal Bell,Normal
+Smelling Salts,Normal
+Transform,Normal
+Moonlight,Fairy
+Camouflage,Normal
+Sand Tomb,Ground
+Calm Mind,Psychic
+Trick Room,Psychic
+Trump Card,Normal
+Play Nice,Normal
+Life Dew,Water
+Air Slash,Flying
+Temper Flare,Fire
+Wave Crash,Water
+Cosmic Power,Psychic
+Thunder Punch,Electric
+Meditate,Psychic
+Icicle Spear,Ice
+Petal Blizzard,Grass
+Follow Me,Normal
+Night Shade,Ghost
+Power Gem,Rock
+Rapid Spin,Normal
+Rock Slide,Rock
+Cross Poison,Poison
+Last Resort,Normal
+Round,Normal
+Gastro Acid,Poison
+Fury Attack,Normal
+Lunge,Bug
+Heart Stamp,Psychic
+Eerie Impulse,Electric
+Psychic Noise,Psychic
+Assist,Normal
+Clear Smog,Poison
+Peck,Flying
+Teleport,Psychic
+Energy Ball,Grass
+Mud Slap,Ground
+Beat Up,Dark
+Stun Spore,Grass
+Spark,Electric
+Charge,Electric
+Dynamic Punch,Fighting
+Snarl,Dark
+Mirror Coat,Psychic
+Nuzzle,Electric
+Scald,Water
+Psyshock,Psychic
+Grass Whistle,Grass
+Self Destruct,Normal
+Magic Room,Psychic
+Sing,Normal
+Razor Shell,Water
+Lovely Kiss,Normal
+Lock On,Normal
+Smokescreen,Normal
+Foul Play,Dark
+Torment,Dark
+Substitute,Normal
+Spikes,Ground
+Iron Defense,Steel
+Supercell Slam,Electric
+Ingrain,Grass
+Icy Wind,Ice
+Stockpile,Normal
+Inferno,Fire
+Dazzling Gleam,Fairy
+Power Split,Psychic
+Wake Up Slap,Fighting
+Role Play,Psychic
+Crunch,Dark
+Poison Tail,Poison
+Rock Tomb,Rock
+Nightmare,Ghost
+Waterfall,Water
+Fire Blast,Fire
+Fire Pledge,Fire
+Ally Switch,Psychic
+Mach Punch,Fighting
+Superpower,Fighting
+Low Kick,Fighting
+Psycho Shift,Psychic
+Razor Leaf,Grass
+Water Pulse,Water
+Detect,Fighting
+Sharpen,Normal
+Rock Throw,Rock
+Screech,Normal
+Petal Dance,Grass
+Refresh,Normal
+Final Gambit,Fighting
+Fake Tears,Dark
+Dragon Breath,Dragon
+Stomping Tantrum,Ground
+Rototiller,Ground
+Twineedle,Bug
+Pounce,Bug
+Flame Burst,Fire
+Echoed Voice,Normal
+Crush Claw,Normal
+Tickle,Normal
+Heavy Slam,Steel
+Feint Attack,Dark
+Razor Wind,Normal
+Tackle,Normal
+Charm,Fairy
+Scratch,Normal
+Focus Energy,Normal
+Flame Charge,Fire
+Wrap,Normal
+Shadow Claw,Ghost
+Coaching,Fighting
+Natural Gift,Normal
+Sucker Punch,Dark
+Hyper Voice,Normal
+Mirror Move,Flying
+Thunder Wave,Electric
+Captivate,Normal
+Trick,Psychic
+Steel Wing,Steel
+Sandstorm,Rock
+Drain Punch,Fighting
+Night Slash,Dark
+Lick,Ghost
+Comet Punch,Normal
+Body Slam,Normal
+Acrobatics,Flying
+Play Rough,Fairy
+Wonder Room,Psychic
+Mystical Fire,Fire
+Psychic Fangs,Psychic
+Discharge,Electric
+Memento,Dark
+Recycle,Normal
+Brave Bird,Flying
+Covet,Normal
+Horn Drill,Normal
+Lava Plume,Fire
+Nature Power,Normal
+Volt Tackle,Electric
+Horn Attack,Normal
+Growth,Normal
+Take Down,Normal
+Work Up,Normal
+Bone Rush,Ground
+Ice Punch,Ice
+Teeter Dance,Normal
+Guard Swap,Psychic
+Slash,Normal
+Ice Spinner,Ice
+Pollen Puff,Bug
+Bind,Normal
+Knock Off,Dark
+Chip Away,Normal
+Jump Kick,Fighting
+Steel Beam,Steel
+Earthquake,Ground
+Vacuum Wave,Fighting
+Whirlwind,Normal
+Reflect Type,Normal
+Fake Out,Normal
+Moonblast,Fairy
+Helping Hand,Normal
+Scary Face,Normal
+Dragon Pulse,Dragon
+Steel Roller,Steel
+Dragon Claw,Dragon
+Magnet Bomb,Steel
+Flash Cannon,Steel
+Foresight,Normal
+Electroweb,Electric
+Snore,Normal
+Safeguard,Normal
+Shell Smash,Normal
+Laser Focus,Normal
+Shadow Punch,Ghost
+Acid Spray,Poison
+Ancient Power,Rock
+Punishment,Dark
+Psycho Cut,Psychic
+Synthesis,Grass
+Dragon Dance,Dragon
+First Impression,Bug
+Disable,Normal
+Power Trip,Dark
+Triple Axel,Ice
+Magic Coat,Psychic
+Hone Claws,Dark
+Blizzard,Ice
+High Jump Kick,Fighting
+Power Whip,Grass
+Raging Bull,Normal
+Shadow Sneak,Ghost
+Agility,Psychic
+Toxic Spikes,Poison
+Poison Powder,Poison
+Sheer Cold,Ice
+Return,Normal
+Meteor Beam,Rock
+Curse,Ghost
+Heat Wave,Fire
+After You,Normal
+Swallow,Normal
+Draining Kiss,Fairy
+Avalanche,Ice
+Barrier,Psychic
+Aurora Veil,Ice
+Headbutt,Normal
+Synchronoise,Psychic
+Spotlight,Normal
+Grass Knot,Grass
+Assurance,Dark
+Seed Bomb,Grass
+Retaliate,Normal
+Powder Snow,Ice
+Spit Up,Normal
+Sand Attack,Ground
+Bug Bite,Bug
+Sweet Kiss,Fairy
+Future Sight,Psychic
+Double Team,Normal
+Belly Drum,Normal
+Gyro Ball,Steel
+Harden,Normal
+Supersonic,Normal
+Fire Fang,Fire
+Cross Chop,Fighting
+Signal Beam,Bug
+Venoshock,Poison
+Morning Sun,Normal
+Extreme Speed,Normal
+Shock Wave,Electric
+Perish Song,Normal
+Mist,Ice
+Breaking Swipe,Dragon
+Power Trick,Psychic
+Silver Wind,Bug
+Rage,Normal
+Mega Kick,Normal
+Bonemerang,Ground
+Encore,Normal
+Poltergeist,Ghost
+Leaf Tornado,Grass
+Magnet Rise,Electric
+Submission,Fighting
+Head Smash,Rock
+Low Sweep,Fighting
+Hyper Fang,Normal
+Sludge Wave,Poison
+Fire Punch,Fire
+Leech Life,Bug
+Fury Cutter,Bug
+Attract,Normal
+Rage Powder,Bug
+Grudge,Ghost
+Flail,Normal
+Recover,Normal
+Defog,Flying
+Brutal Swing,Dark
+Mega Drain,Grass
+Protect,Normal
+Endure,Normal
+Sludge Bomb,Poison
+Ice Ball,Ice
+Extrasensory,Psychic
+Air Cutter,Flying
+Stored Power,Psychic
+Explosion,Normal
+Focus Punch,Fighting
+Bubble Beam,Water
+Iron Tail,Steel
+Hard Press,Steel
+Confuse Ray,Ghost
+Grassy Glide,Grass
+Nasty Plot,Dark
+Alluring Voice,Fairy
+Iron Head,Steel
+Metal Burst,Steel
+Absorb,Grass
+Mud Shot,Ground
+Fell Stinger,Bug
+Sludge,Poison
+Flare Blitz,Fire
+Leaf Blade,Grass
+Dual Chop,Dragon
+Constrict,Normal
+Reflect,Psychic
+Water Pledge,Water
+Slam,Normal
+Bounce,Flying
+Rising Voltage,Electric
+Baton Pass,Normal
+Fury Swipes,Normal
+Weather Ball,Normal
+Upper Hand,Fighting
+Aromatherapy,Grass
+Aerial Ace,Flying
+Scorching Sands,Ground
+Gravity,Psychic
+Double Kick,Fighting
+Fire Spin,Fire
+Acid Armor,Poison
+Sleep Powder,Grass
+Facade,Normal
+Destiny Bond,Ghost
+Water Spout,Water
+Poison Sting,Poison
+Confide,Normal
+Gust,Flying
+Healing Wish,Psychic
+Growl,Normal
+Ember,Fire
+Mean Look,Normal
+Guillotine,Normal
+Switcheroo,Dark
+Giga Impact,Normal
+Rain Dance,Water
+Scale Shot,Dragon
+Dragon Rage,Dragon
+Hydro Pump,Water
+Aura Sphere,Fighting
+Frustration,Normal
+Cut,Normal
+Odor Sleuth,Normal
+Leech Seed,Grass
+Minimize,Normal
+Bug Buzz,Bug
+Snatch,Dark
+Acid,Poison
+Flamethrower,Fire
+Skitter Smack,Bug
+Light Screen,Psychic
+High Horsepower,Ground
+Psywave,Psychic
+Vine Whip,Grass
+Overheat,Fire
+Gunk Shot,Poison
+Slack Off,Normal
+Fly,Flying
+Struggle Bug,Bug
+Magnitude,Ground
+Megahorn,Bug
+Psychic,Psychic
+Quick Attack,Normal
+Swift,Normal
+Flatter,Dark
+Dive,Water
+Acupressure,Normal
+Terrain Pulse,Normal
+Water Sport,Water
+Mega Punch,Normal
+Mud Bomb,Ground
+Wish,Normal
+Rolling Kick,Fighting
+Dragon Tail,Dragon
+Axe Kick,Fighting
+Hail,Ice
+Wide Guard,Rock
+Conversion,Normal
+Skull Bash,Normal
+Pain Split,Normal
+Bullet Punch,Steel
+Tail Whip,Normal
+Swords Dance,Normal
+Thunder Fang,Electric
+Bone Club,Ground
+Psych Up,Normal
+Baby Doll Eyes,Fairy
+Simple Beam,Normal
+Poison Fang,Poison
+Metal Claw,Steel
+Bulk Up,Fighting
+Copycat,Normal
+Feint,Normal
+Bulldoze,Ground
+Uproar,Normal
+Mimic,Normal
+Bubble,Water
+Ice Shard,Ice
+Quiver Dance,Bug
+Grass Pledge,Grass
+Focus Blast,Fighting
+Aqua Jet,Water
+Hex,Ghost
+Reversal,Fighting
+Soft Boiled,Normal
+Hypnosis,Psychic
+Drill Run,Ground
+Tail Slap,Normal
+Quash,Dark
+Strength,Normal
+Seismic Toss,Fighting
+Rock Climb,Normal
+Kinesis,Psychic
+Tri Attack,Normal
+Double Slap,Normal
+Conversion 2,Normal
+Sky Drop,Flying
+Smart Strike,Steel
+Disarming Voice,Fairy
+Double Edge,Normal
+Liquidation,Water
+Solar Blade,Grass
+Volt Switch,Electric
+Blaze Kick,Fire
+Sweet Scent,Normal
+Raging Fury,Fire
+Mirror Shot,Steel
+Hurricane,Flying
+Expanding Force,Psychic
+Earth Power,Ground
+Thunder,Electric
+String Shot,Bug
+Dragon Rush,Dragon
+Meteor Mash,Steel
+Trailblaze,Grass
+Tailwind,Flying
+Magnetic Flux,Electric
+Steamroller,Bug
+Incinerate,Fire
+Muddy Water,Water
+Imprison,Psychic
+Pursuit,Dark
+Spite,Ghost
+Electric Terrain,Electric
+Rock Blast,Rock
+Blast Burn,Fire
+Hidden Power,Normal
+Coil,Poison
+Storm Throw,Fighting
+Leaf Storm,Grass
+Vital Throw,Fighting
+Aqua Tail,Water
+Metronome,Normal
+Charge Beam,Electric
+Brick Break,Fighting
+Magical Leaf,Grass
+Thief,Dark
+Burning Jealousy,Fire
+Dig,Ground
+Spike Cannon,Normal
+Burn Up,Fire
+Stomp,Normal
+Sky Uppercut,Fighting
+Ice Fang,Ice
+Bite,Dark
+Draco Meteor,Dragon
+Snowscape,Ice
+Clamp,Water
+Wood Hammer,Grass
+Thunderbolt,Electric
+Sleep Talk,Normal
+Smog,Poison
+Pin Missile,Bug
+Circle Throw,Fighting
+Flip Turn,Water
+Wring Out,Normal
+Heat Crash,Fire
+Darkest Lariat,Dark
+Bide,Normal
+Poison Jab,Poison
+Confusion,Psychic
+Thunder Shock,Electric
+Splash,Normal
+Stone Edge,Rock
+Swagger,Normal
+Pound,Normal
+Present,Normal
+Smack Down,Rock
+Pay Day,Normal
+Drill Peck,Flying
+Misty Terrain,Fairy
+Toxic,Poison
+Karate Chop,Fighting
+Solar Beam,Grass
+Grassy Terrain,Grass
+Aqua Ring,Water
+Barrage,Normal
+Endeavor,Normal
+Feather Dance,Flying
+Fissure,Ground
+Heal Pulse,Psychic
+Secret Power,Normal
+Quick Guard,Fighting
+Zen Headbutt,Psychic
+Body Press,Fighting
+Electro Ball,Electric
+Entrainment,Normal
+Venom Drench,Poison
+Glare,Normal
+Roost,Flying
+Amnesia,Psychic
+Lucky Chant,Normal
+Lash Out,Dark
+Haze,Ice
+Ice Beam,Ice
+Psychic Terrain,Psychic
+Dual Wingbeat,Flying
+Flame Wheel,Fire
+Howl,Normal
+Close Combat,Fighting
+Sonic Boom,Normal
+Wing Attack,Flying
+Crabhammer,Water
+Thrash,Normal
+Rest,Psychic
+Telekinesis,Psychic
+Twister,Dragon
+Sparkling Aria,Water
+Power Swap,Psychic
+Fairy Wind,Fairy
+Counter,Fighting
+Chilling Water,Water
+Block,Normal
+False Swipe,Normal
+Will O Wisp,Fire
+Egg Bomb,Normal
+Psybeam,Psychic
+Throat Chop,Dark
+Roar,Normal
+Rock Polish,Rock
+U Turn,Bug
+Mud Sport,Ground
+Me First,Normal
+Withdraw,Water
+Frenzy Plant,Grass
+Guard Split,Psychic
+Fling,Dark
+X Scissor,Bug
