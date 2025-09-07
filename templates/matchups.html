@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Battle Matchups - Pokemon Battle Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .header { 
+            background: rgba(0,0,0,0.2); 
+            padding: 20px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { font-size: 2em; }
+        .back-btn { 
+            color: white; 
+            text-decoration: none; 
+            padding: 10px 20px; 
+            background: rgba(255,255,255,0.2); 
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .matchup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .matchup-section { 
+            background: rgba(255,255,255,0.1); 
+            padding: 25px; 
+            border-radius: 15px; 
+            backdrop-filter: blur(10px);
+        }
+        .matchup-section h2 { margin-bottom: 20px; color: #ffd700; font-size: 1.3em; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        .form-group input, .form-group select { 
+            width: 100%; 
+            padding: 10px; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 14px;
+        }
+        .btn { 
+            background: #ffd700; 
+            color: #333; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 14px; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        .btn:hover { background: #ffed4e; transform: translateY(-1px); }
+        .results { 
+            background: rgba(0,0,0,0.3); 
+            padding: 15px; 
+            border-radius: 8px; 
+            margin-top: 15px;
+            min-height: 50px;
+            font-size: 14px;
+        }
+        .results h4 { color: #ffd700; margin-bottom: 10px; }
+        .pokemon-table { width: 100%; border-collapse: collapse; }
+        .pokemon-table th, .pokemon-table td { 
+            padding: 8px; 
+            text-align: left; 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .pokemon-table th { color: #ffd700; font-weight: bold; }
+        .type-badge { 
+            display: inline-block; 
+            padding: 2px 8px; 
+            border-radius: 12px; 
+            font-size: 11px; 
+            font-weight: bold; 
+            margin: 2px;
+            color: white;
+        }
+        .type-fire { background: #ff6b6b; }
+        .type-water { background: #4ecdc4; }
+        .type-grass { background: #95e1d3; color: #333; }
+        .type-electric { background: #fce38a; color: #333; }
+        .type-psychic { background: #ff8cc8; }
+        .type-ice { background: #a8e6cf; color: #333; }
+        .type-dragon { background: #6c5ce7; }
+        .type-dark { background: #2d3436; }
+        .type-fairy { background: #fd79a8; }
+        .type-fighting { background: #e17055; }
+        .type-poison { background: #a29bfe; }
+        .type-ground { background: #fdcb6e; color: #333; }
+        .type-flying { background: #74b9ff; }
+        .type-bug { background: #6ab04c; }
+        .type-rock { background: #636e72; }
+        .type-ghost { background: #636e72; }
+        .type-steel { background: #b2bec3; color: #333; }
+        .type-normal { background: #ddd; color: #333; }
+        .loading { text-align: center; opacity: 0.7; }
+        .toggle-btn { 
+            background: rgba(255,255,255,0.2); 
+            color: white; 
+            padding: 8px 15px; 
+            border: none; 
+            border-radius: 5px; 
+            cursor: pointer; 
+            margin-bottom: 15px;
+            font-size: 12px;
+        }
+        .toggle-btn.active { background: #ffd700; color: #333; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔥 Battle Matchups</h1>
+        <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+
+    <div class="container">
+        <div class="matchup-grid">
+            <!-- Type vs Type -->
+            <div class="matchup-section">
+                <h2>🆚 Type vs Type</h2>
+                <button class="toggle-btn active" onclick="toggleTypeMode(this, 'strong')">Strong Against</button>
+                <button class="toggle-btn" onclick="toggleTypeMode(this, 'weak')">Weak Against</button>
+                
+                <div class="form-group">
+                    <label>Select Type:</label>
+                    <select id="typeSelect">
+                        <option value="Fire">Fire</option>
+                        <option value="Water">Water</option>
+                        <option value="Grass">Grass</option>
+                        <option value="Electric">Electric</option>
+                        <option value="Psychic">Psychic</option>
+                        <option value="Ice">Ice</option>
+                        <option value="Dragon">Dragon</option>
+                        <option value="Dark">Dark</option>
+                        <option value="Fairy">Fairy</option>
+                        <option value="Fighting">Fighting</option>
+                        <option value="Poison">Poison</option>
+                        <option value="Ground">Ground</option>
+                        <option value="Flying">Flying</option>
+                        <option value="Bug">Bug</option>
+                        <option value="Rock">Rock</option>
+                        <option value="Ghost">Ghost</option>
+                        <option value="Steel">Steel</option>
+                        <option value="Normal">Normal</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="getTypeMatchup()">Get Matchup</button>
+                <div id="typeResults" class="results" style="display:none;">
+                    <h4>Results:</h4>
+                    <div id="typeList"></div>
+                </div>
+            </div>
+
+            <!-- Pokemon vs Pokemon -->
+            <div class="matchup-section">
+                <h2>⚔️ Pokemon vs Pokemon</h2>
+                <button class="toggle-btn active" onclick="togglePokemonMode(this, 'strong')">Strong Against</button>
+                <button class="toggle-btn" onclick="togglePokemonMode(this, 'weak')">Weak Against</button>
+                
+                <div class="form-group">
+                    <label>Pokemon Name:</label>
+                    <input type="text" id="pokemonInput" placeholder="e.g., Charizard">
+                </div>
+                <div class="form-group">
+                    <label>Limit (1-50):</label>
+                    <input type="number" id="pokemonLimit" value="10" min="1" max="50">
+                </div>
+                <button class="btn" onclick="getPokemonMatchup()">Get Matchup</button>
+                <div id="pokemonResults" class="results" style="display:none;">
+                    <h4>Results:</h4>
+                    <div id="pokemonList"></div>
+                </div>
+            </div>
+
+            <!-- Type vs Pokemon -->
+            <div class="matchup-section">
+                <h2>🎯 Type vs Pokemon</h2>
+                <button class="toggle-btn active" onclick="toggleTypeVsPokemonMode(this, 'weak')">Pokemon Weak to Type</button>
+                <button class="toggle-btn" onclick="toggleTypeVsPokemonMode(this, 'strong')">Pokemon Strong Against Type</button>
+                
+                <div class="form-group">
+                    <label>Type Name:</label>
+                    <select id="typeVsPokemonSelect">
+                        <option value="Fire">Fire</option>
+                        <option value="Water">Water</option>
+                        <option value="Grass">Grass</option>
+                        <option value="Electric">Electric</option>
+                        <option value="Psychic">Psychic</option>
+                        <option value="Ice">Ice</option>
+                        <option value="Dragon">Dragon</option>
+                        <option value="Dark">Dark</option>
+                        <option value="Fairy">Fairy</option>
+                        <option value="Fighting">Fighting</option>
+                        <option value="Poison">Poison</option>
+                        <option value="Ground">Ground</option>
+                        <option value="Flying">Flying</option>
+                        <option value="Bug">Bug</option>
+                        <option value="Rock">Rock</option>
+                        <option value="Ghost">Ghost</option>
+                        <option value="Steel">Steel</option>
+                        <option value="Normal">Normal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Limit (1-50):</label>
+                    <input type="number" id="typeVsPokemonLimit" value="10" min="1" max="50">
+                </div>
+                <button class="btn" onclick="getTypeVsPokemon()">Get Pokemon Matchup</button>
+                <div id="typeVsPokemonResults" class="results" style="display:none;">
+                    <h4>Results:</h4>
+                    <div id="typeVsPokemonList"></div>
+                </div>
+            </div>
+
+            <!-- Pokemon vs Type -->
+            <div class="matchup-section">
+                <h2>🛡️ Pokemon vs Type</h2>
+                <button class="toggle-btn active" onclick="togglePokemonVsTypeMode(this, 'strong')">Strong Against</button>
+                <button class="toggle-btn" onclick="togglePokemonVsTypeMode(this, 'weak')">Weak Against</button>
+                
+                <div class="form-group">
+                    <label>Pokemon Name:</label>
+                    <input type="text" id="pokemonVsTypeInput" placeholder="e.g., Pikachu">
+                </div>
+                <button class="btn" onclick="getPokemonVsType()">Get Type Matchups</button>
+                <div id="pokemonVsTypeResults" class="results" style="display:none;">
+                    <h4>Results:</h4>
+                    <div id="pokemonVsTypeList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let typeMode = 'strong';
+        let pokemonMode = 'strong';
+        let typeVsPokemonMode = 'weak';
+        let pokemonVsTypeMode = 'strong';
+
+        function toggleTypeMode(btn, mode) {
+            document.querySelectorAll('.matchup-section:nth-child(1) .toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            typeMode = mode;
+        }
+
+        function togglePokemonMode(btn, mode) {
+            document.querySelectorAll('.matchup-section:nth-child(2) .toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            pokemonMode = mode;
+        }
+
+        function togglePokemonVsTypeMode(btn, mode) {
+            document.querySelectorAll('.matchup-section:nth-child(4) .toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            pokemonVsTypeMode = mode;
+        }
+
+        function toggleTypeVsPokemonMode(btn, mode) {
+            document.querySelectorAll('.matchup-section:nth-child(3) .toggle-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            typeVsPokemonMode = mode;
+        }
+
+        function getTypeMatchup() {
+            const type = document.getElementById('typeSelect').value;
+            const resultsDiv = document.getElementById('typeResults');
+            const listDiv = document.getElementById('typeList');
+            
+            resultsDiv.style.display = 'block';
+            listDiv.innerHTML = '<div class="loading">Loading...</div>';
+
+            const endpoint = typeMode === 'strong' ? '/matchups/type-strong' : '/matchups/type-weak';
+            
+            fetch(endpoint, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({type: type})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    listDiv.innerHTML = `<div style="color: #ff6b6b;">${data.error}</div>`;
+                } else {
+                    const typesHtml = data.types.map(t => `<span class="type-badge type-${t.toLowerCase()}">${t}</span>`).join(' ');
+                    listDiv.innerHTML = `<div style="line-height: 2;">${typesHtml}</div>`;
+                }
+            });
+        }
+
+        function getPokemonMatchup() {
+            const pokemon = document.getElementById('pokemonInput').value.trim();
+            const limit = document.getElementById('pokemonLimit').value || 10;
+            if (!pokemon) return;
+            
+            const resultsDiv = document.getElementById('pokemonResults');
+            const listDiv = document.getElementById('pokemonList');
+            
+            resultsDiv.style.display = 'block';
+            listDiv.innerHTML = '<div class="loading">Loading...</div>';
+
+            const endpoint = pokemonMode === 'strong' ? '/matchups/pokemon-strong' : '/matchups/pokemon-weak';
+            
+            fetch(endpoint, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({pokemon: pokemon, limit: parseInt(limit)})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    listDiv.innerHTML = `<div style="color: #ff6b6b;">${data.error}</div>`;
+                } else {
+                    const tableHtml = `
+                        <table class="pokemon-table">
+                            <thead><tr><th>Pokemon</th><th>Types</th></tr></thead>
+                            <tbody>
+                                ${data.pokemon.map(p => `
+                                    <tr>
+                                        <td>${p.name}</td>
+                                        <td>${p.types.map(type => `<span class="type-badge type-${type.toLowerCase()}">${type}</span>`).join('')}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    listDiv.innerHTML = tableHtml;
+                }
+            });
+        }
+
+        function getTypeVsPokemon() {
+            const type = document.getElementById('typeVsPokemonSelect').value;
+            const limit = document.getElementById('typeVsPokemonLimit').value || 10;
+            const resultsDiv = document.getElementById('typeVsPokemonResults');
+            const listDiv = document.getElementById('typeVsPokemonList');
+            
+            resultsDiv.style.display = 'block';
+            listDiv.innerHTML = '<div class="loading">Loading...</div>';
+
+            const endpoint = typeVsPokemonMode === 'weak' ? '/matchups/type-vs-pokemon-weak' : '/matchups/type-vs-pokemon-strong';
+            
+            fetch(endpoint, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({type: type, limit: parseInt(limit)})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    listDiv.innerHTML = `<div style="color: #ff6b6b;">${data.error}</div>`;
+                } else {
+                    const tableHtml = `
+                        <table class="pokemon-table">
+                            <thead><tr><th>Pokemon</th><th>Types</th></tr></thead>
+                            <tbody>
+                                ${data.pokemon.map(p => `
+                                    <tr>
+                                        <td>${p.name}</td>
+                                        <td>${p.types.map(type => `<span class="type-badge type-${type.toLowerCase()}">${type}</span>`).join('')}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    listDiv.innerHTML = tableHtml;
+                }
+            });
+        }
+
+        function getPokemonVsType() {
+            const pokemon = document.getElementById('pokemonVsTypeInput').value.trim();
+            if (!pokemon) return;
+            
+            const resultsDiv = document.getElementById('pokemonVsTypeResults');
+            const listDiv = document.getElementById('pokemonVsTypeList');
+            
+            resultsDiv.style.display = 'block';
+            listDiv.innerHTML = '<div class="loading">Loading...</div>';
+
+            const endpoint = pokemonVsTypeMode === 'strong' ? '/matchups/pokemon-vs-type-strong' : '/matchups/pokemon-vs-type-weak';
+            
+            fetch(endpoint, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({pokemon: pokemon})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    listDiv.innerHTML = `<div style="color: #ff6b6b;">${data.error}</div>`;
+                } else {
+                    const typesHtml = data.types.map(t => `<span class="type-badge type-${t.toLowerCase()}">${t}</span>`).join(' ');
+                    listDiv.innerHTML = `<div style="line-height: 2;">${typesHtml}</div>`;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

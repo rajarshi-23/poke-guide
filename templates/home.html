@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pokemon Battle Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        .header { text-align: center; margin-bottom: 60px; }
+        .header h1 { font-size: 3.5em; margin-bottom: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .header p { font-size: 1.3em; opacity: 0.9; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 50px; }
+        .feature { 
+            background: rgba(255,255,255,0.1); 
+            padding: 30px; 
+            border-radius: 15px; 
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .feature h3 { font-size: 1.5em; margin-bottom: 15px; color: #ffd700; }
+        .feature p { line-height: 1.6; opacity: 0.9; }
+        .nav-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .nav-btn { 
+            display: block; 
+            padding: 20px; 
+            background: rgba(255,255,255,0.2); 
+            color: white; 
+            text-decoration: none; 
+            border-radius: 10px; 
+            text-align: center; 
+            font-size: 1.1em; 
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .nav-btn:hover { 
+            background: rgba(255,255,255,0.3); 
+            border-color: #ffd700;
+            transform: translateY(-2px);
+        }
+        .emoji { font-size: 1.5em; margin-right: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚡ Pokemon Battle Guide</h1>
+            <p>Your ultimate companion for Pokemon battles and strategy</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); margin-bottom: 50px;">
+            <h3 style="color: #ffd700; margin-bottom: 20px;">About This Project</h3>
+            <ul style="list-style-type: disc; margin-left: 20px; line-height: 2; font-size: 1.1em;">
+                <li>Built with Neo4j graph database to model complex Pokemon relationships and battle mechanics</li>
+                <li>Demonstrates advanced Cypher queries for type effectiveness calculations and dual-type Pokemon interactions</li>
+                <li>Features multiple user interfaces: terminal commands for power users and intuitive web forms for casual trainers</li>
+                <li>Implements real-world graph thinking by representing Pokemon, types, and moves as interconnected nodes</li>
+                <li>Showcases performance optimization with result randomization, custom limits, and efficient database queries</li>
+                <li>Provides comprehensive battle analysis including move sets, type matchups, and strategic Pokemon recommendations</li>
+            </ul>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="/terminal" class="nav-btn">
+                <span class="emoji">💻</span>Quick Terminal
+            </a>
+            <a href="/moves" class="nav-btn">
+                <span class="emoji">⚔️</span>Move Explorer
+            </a>
+            <a href="/matchups" class="nav-btn">
+                <span class="emoji">🔥</span>Battle Matchups
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Terminal - Pokemon Battle Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Courier New', monospace; 
+            background: #1a1a1a; 
+            color: #00ff00; 
+            min-height: 100vh;
+        }
+        .header { 
+            background: #333; 
+            padding: 15px 20px; 
+            border-bottom: 2px solid #00ff00;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { color: #00ff00; font-size: 1.5em; }
+        .back-btn { 
+            color: #00ff00; 
+            text-decoration: none; 
+            padding: 8px 15px; 
+            border: 1px solid #00ff00; 
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: #00ff00; color: #1a1a1a; }
+        .terminal { 
+            max-width: 1000px; 
+            margin: 0 auto; 
+            padding: 20px; 
+            height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+        }
+        .help-section { 
+            background: #2a2a2a; 
+            padding: 20px; 
+            border-radius: 5px; 
+            margin-bottom: 20px;
+            border-left: 4px solid #00ff00;
+        }
+        .help-section h3 { color: #ffff00; margin-bottom: 10px; }
+        .command { color: #00ccff; }
+        .output { 
+            flex: 1; 
+            background: #000; 
+            padding: 20px; 
+            border-radius: 5px; 
+            overflow-y: auto; 
+            margin-bottom: 10px;
+            border: 1px solid #333;
+        }
+        .input-area { 
+            display: flex; 
+            align-items: center; 
+            background: #000; 
+            padding: 10px; 
+            border-radius: 5px;
+            border: 1px solid #333;
+        }
+        .prompt { color: #ffff00; margin-right: 10px; }
+        input { 
+            flex: 1; 
+            background: transparent; 
+            border: none; 
+            color: #00ff00; 
+            font-family: inherit; 
+            font-size: 16px; 
+            outline: none;
+        }
+        .line { margin: 5px 0; }
+        .error { color: #ff4444; }
+        .success { color: #44ff44; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>💻 Quick Terminal</h1>
+        <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+
+    <div class="terminal">
+        <div class="help-section">
+            <h3>Available Commands:</h3>
+            <div class="line"><span class="command">\[pokemon] [type] moves [limit]</span> - Get Pokemon moves (type and limit optional)</div>
+            <div class="line"><span class="command">\weak-to [type/pokemon] pokemon [limit]</span> - Pokemon weak to target</div>
+            <div class="line"><span class="command">\weak-to [pokemon] type [limit]</span> - Types weak to Pokemon</div>
+            <div class="line"><span class="command">\strong-against [type/pokemon] pokemon [limit]</span> - Pokemon strong against target</div>
+            <div class="line"><span class="command">\strong-against [type/pokemon] type [limit]</span> - Types strong against target</div>
+            <div class="line"><span class="command">\learns [move] [type] [limit]</span> - Pokemon that learn move (optionally filtered by type)</div>
+            <div class="line"><span class="command">\help</span> - Show this help</div>
+            <div class="line"><span class="command">\clear</span> - Clear terminal</div>
+        </div>
+
+        <div id="output" class="output">
+            <div class="line success">Pokemon Battle Terminal v1.0</div>
+            <div class="line">Type \help for available commands</div>
+            <div class="line">---</div>
+        </div>
+
+        <div class="input-area">
+            <span class="prompt">trainer@pokeguide:~$</span>
+            <input type="text" id="commandInput" placeholder="Enter command..." onkeypress="if(event.key==='Enter') executeCommand()">
+        </div>
+    </div>
+
+    <script>
+        function executeCommand() {
+            const input = document.getElementById('commandInput');
+            const command = input.value.trim();
+            if (!command) return;
+
+            addOutput(`trainer@pokeguide:~$ ${command}`, 'command');
+            input.value = '';
+
+            if (command === '\\help') {
+                showHelp();
+            } else if (command === '\\clear') {
+                clearTerminal();
+            } else {
+                processCommand(command);
+            }
+        }
+
+        function addOutput(text, className = '') {
+            const output = document.getElementById('output');
+            const div = document.createElement('div');
+            div.className = `line ${className}`;
+            div.textContent = text;
+            output.appendChild(div);
+            output.scrollTop = output.scrollHeight;
+        }
+
+        function showHelp() {
+            addOutput('Available Commands:', 'success');
+            addOutput('\\[pokemon] [type] moves [limit] - Get moves for Pokemon (type and limit optional)');
+            addOutput('\\weak-to [type] pokemon [limit] - Pokemon weak to type');
+            addOutput('\\strong-against [type/pokemon] [limit] - Strong against target');
+            addOutput('\\beats [type] - Types that beat given type');
+            addOutput('\\learns [move] - Pokemon that learn move');
+            addOutput('\\clear - Clear terminal');
+        }
+
+        function clearTerminal() {
+            document.getElementById('output').innerHTML = `
+                <div class="line success">Pokemon Battle Terminal v1.0</div>
+                <div class="line">Type \\help for available commands</div>
+                <div class="line">---</div>
+            `;
+        }
+
+        function processCommand(command) {
+            fetch('/terminal/execute', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({command: command})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    addOutput(data.error, 'error');
+                } else {
+                    addOutput(data.result, 'success');
+                }
+            })
+            .catch(err => addOutput('Connection error', 'error'));
+        }
+    </script>
+</body>
+</html>

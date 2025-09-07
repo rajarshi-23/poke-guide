@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Move Explorer - Pokemon Battle Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .header { 
+            background: rgba(0,0,0,0.2); 
+            padding: 20px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 { font-size: 2em; }
+        .back-btn { 
+            color: white; 
+            text-decoration: none; 
+            padding: 10px 20px; 
+            background: rgba(255,255,255,0.2); 
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .back-btn:hover { background: rgba(255,255,255,0.3); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        .section { 
+            background: rgba(255,255,255,0.1); 
+            padding: 30px; 
+            border-radius: 15px; 
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+        .section h2 { margin-bottom: 20px; color: #ffd700; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; }
+        .form-group input, .form-group select { 
+            width: 100%; 
+            padding: 12px; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 16px;
+        }
+        .btn { 
+            background: #ffd700; 
+            color: #333; 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 5px; 
+            font-size: 16px; 
+            font-weight: bold; 
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover { background: #ffed4e; transform: translateY(-2px); }
+        .results { 
+            background: rgba(0,0,0,0.3); 
+            padding: 20px; 
+            border-radius: 10px; 
+            margin-top: 20px;
+            min-height: 60px;
+        }
+        .results h3 { color: #ffd700; margin-bottom: 15px; }
+        .move-table, .pokemon-table { width: 100%; border-collapse: collapse; }
+        .move-table th, .move-table td, .pokemon-table th, .pokemon-table td { 
+            padding: 8px; 
+            text-align: left; 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .move-table th, .pokemon-table th { color: #ffd700; font-weight: bold; }
+        .type-badge { 
+            display: inline-block; 
+            padding: 2px 8px; 
+            border-radius: 12px; 
+            font-size: 11px; 
+            font-weight: bold; 
+            margin: 2px;
+            color: white;
+        }
+        .type-fire { background: #ff6b6b; }
+        .type-water { background: #4ecdc4; }
+        .type-grass { background: #95e1d3; color: #333; }
+        .type-electric { background: #fce38a; color: #333; }
+        .type-psychic { background: #ff8cc8; }
+        .type-ice { background: #a8e6cf; color: #333; }
+        .type-dragon { background: #6c5ce7; }
+        .type-dark { background: #2d3436; }
+        .type-fairy { background: #fd79a8; }
+        .type-fighting { background: #e17055; }
+        .type-poison { background: #a29bfe; }
+        .type-ground { background: #fdcb6e; color: #333; }
+        .type-flying { background: #74b9ff; }
+        .type-bug { background: #6ab04c; }
+        .type-rock { background: #636e72; }
+        .type-ghost { background: #636e72; }
+        .type-steel { background: #b2bec3; color: #333; }
+        .type-normal { background: #ddd; color: #333; }
+        .loading { text-align: center; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>⚔️ Move Explorer</h1>
+        <a href="/" class="back-btn">← Back to Home</a>
+    </div>
+
+    <div class="container">
+        <div class="section">
+            <h2>Pokemon Moves</h2>
+            <div class="form-group">
+                <label>Pokemon Name:</label>
+                <input type="text" id="pokemonName" placeholder="Enter Pokemon name (e.g., Pikachu)">
+            </div>
+            <div class="form-group">
+                <label>Filter by Move Type (Optional):</label>
+                <select id="moveType">
+                    <option value="">All Types</option>
+                    <option value="Fire">Fire</option>
+                    <option value="Water">Water</option>
+                    <option value="Grass">Grass</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Psychic">Psychic</option>
+                    <option value="Ice">Ice</option>
+                    <option value="Dragon">Dragon</option>
+                    <option value="Dark">Dark</option>
+                    <option value="Fairy">Fairy</option>
+                    <option value="Fighting">Fighting</option>
+                    <option value="Poison">Poison</option>
+                    <option value="Ground">Ground</option>
+                    <option value="Flying">Flying</option>
+                    <option value="Bug">Bug</option>
+                    <option value="Rock">Rock</option>
+                    <option value="Ghost">Ghost</option>
+                    <option value="Steel">Steel</option>
+                    <option value="Normal">Normal</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Limit (1-50):</label>
+                <input type="number" id="pokemonMovesLimit" value="20" min="1" max="50">
+            </div>
+            <button class="btn" onclick="getPokemonMoves()">Get Moves</button>
+            <div id="pokemonResults" class="results" style="display:none;">
+                <h3>Results:</h3>
+                <div id="pokemonMovesList"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Move Learners</h2>
+            <div class="form-group">
+                <label>Move Name:</label>
+                <input type="text" id="moveName" placeholder="Enter move name (e.g., Thunderbolt)">
+            </div>
+            <div class="form-group">
+                <label>Filter by Pokemon Type (Optional):</label>
+                <select id="pokemonType">
+                    <option value="">All Types</option>
+                    <option value="Fire">Fire</option>
+                    <option value="Water">Water</option>
+                    <option value="Grass">Grass</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Psychic">Psychic</option>
+                    <option value="Ice">Ice</option>
+                    <option value="Dragon">Dragon</option>
+                    <option value="Dark">Dark</option>
+                    <option value="Fairy">Fairy</option>
+                    <option value="Fighting">Fighting</option>
+                    <option value="Poison">Poison</option>
+                    <option value="Ground">Ground</option>
+                    <option value="Flying">Flying</option>
+                    <option value="Bug">Bug</option>
+                    <option value="Rock">Rock</option>
+                    <option value="Ghost">Ghost</option>
+                    <option value="Steel">Steel</option>
+                    <option value="Normal">Normal</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Limit (1-50):</label>
+                <input type="number" id="moveLearnersLimit" value="20" min="1" max="50">
+            </div>
+            <button class="btn" onclick="getMoveLearners()">Find Pokemon</button>
+            <div id="moveResults" class="results" style="display:none;">
+                <h3>Results:</h3>
+                <div id="moveLearnersList"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getPokemonMoves() {
+            const pokemon = document.getElementById('pokemonName').value.trim();
+            const moveType = document.getElementById('moveType').value;
+            const limit = document.getElementById('pokemonMovesLimit').value || 20;
+            
+            if (!pokemon) {
+                alert('Please enter a Pokemon name');
+                return;
+            }
+
+            const resultsDiv = document.getElementById('pokemonResults');
+            const listDiv = document.getElementById('pokemonMovesList');
+            
+            resultsDiv.style.display = 'block';
+            listDiv.innerHTML = '<div class="loading">Loading moves...</div>';
+
+            fetch('/moves/pokemon', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({pokemon: pokemon, moveType: moveType, limit: parseInt(limit)})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    listDiv.innerHTML = `<div style="color: #ff6b6b;">${data.error}</div>`;
+                } else {
+                    const tableHtml = `
+                        <table class="move-table">
+                            <thead><tr><th>Move</th><th>Type</th></tr></thead>
+                            <tbody>
+                                ${data.moves.map(m => `
+                                    <tr>
+                                        <td>${m.name}</td>
+                                        <td><span class="type-badge type-${m.type ? m.type.toLowerCase() : 'normal'}">${m.type || 'Unknown'}</span></td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    listDiv.innerHTML = tableHtml;
+                }
+            })
+            .catch(err => listDiv.innerHTML = '<div style="color: #ff6b6b;">Connection error</div>');
+        }
+
+        function getMoveLearners() {
+            const move = document.getElementById('moveName').value.trim();
+            const pokemonType = document.getElementById('pokemonType').value;
+            const limit = document.getElementById('moveLearnersLimit').value || 20;
+            
+            if (!move) {
+                alert('Please enter a move name');
+                return;
+            }
+
+            const resultsDiv = document.getElementById('moveResults');
+            const listDiv = document.getElementById('moveLearnersList');
+            
+            resultsDiv.style.display = 'block';
+            listDiv.innerHTML = '<div class="loading">Finding Pokemon...</div>';
+
+            fetch('/moves/learners', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({move: move, pokemonType: pokemonType, limit: parseInt(limit)})
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    listDiv.innerHTML = `<div style="color: #ff6b6b;">${data.error}</div>`;
+                } else {
+                    const tableHtml = `
+                        <table class="pokemon-table">
+                            <thead><tr><th>Pokemon</th><th>Types</th></tr></thead>
+                            <tbody>
+                                ${data.pokemon.map(p => `
+                                    <tr>
+                                        <td>${p.name}</td>
+                                        <td>${p.types.map(type => `<span class="type-badge type-${type.toLowerCase()}">${type}</span>`).join('')}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                    listDiv.innerHTML = tableHtml;
+                }
+            })
+            .catch(err => listDiv.innerHTML = '<div style="color: #ff6b6b;">Connection error</div>');
+        }
+    </script>
+</body>
+</html>
