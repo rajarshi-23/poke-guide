@@ -3,9 +3,9 @@ import csv
 
 BASE_URL = "https://pokeapi.co/api/v2"
 
-# --- 1. Get first 151 Pokémon ---
+# Get first 151 Pokémon 
 pokemon_data = []
-for i in range(1, 152):  # Gen 1 only
+for i in range(1, 152): 
     r = requests.get(f"{BASE_URL}/pokemon/{i}").json()
     name = r["name"].capitalize()
 
@@ -21,7 +21,7 @@ with open("pokemon.csv", "w", newline="") as f:
     writer.writerow(["name", "type1", "type2"])
     writer.writerows(pokemon_data)
 
-# --- 2. Collect moves + learnsets ---
+# Collect moves + learnsets
 moves_set = set()
 learnset_data = []
 
