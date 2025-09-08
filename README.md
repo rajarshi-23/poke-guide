@@ -113,23 +113,9 @@ Visit `http://localhost:5000` to access the application.
 - Move learning relationships with type filtering
 - Aggregation functions for complex battle scenarios
 
-### Flask Architecture
-- RESTful API endpoints for all functionality
-- JSON responses for dynamic frontend updates
-- Modular helper functions for database operations
-- Error handling and input validation
-
-## Neo4j Professional Skills Demonstrated
-
-- **Graph Modeling**: Real-world domain (Pokemon) mapped to graph structure
-- **Complex Traversals**: Multi-hop relationships for battle analysis
-- **Performance Optimization**: Efficient queries with limits and filters
-- **Relationship Properties**: Type effectiveness multipliers
-- **Aggregation Functions**: Calculating combined type effectiveness
-- **Data Import/Export**: Pokemon dataset integration
-
 ## Future Enhancements
 
+- More Pokemon
 - Pokemon stats integration (HP, Attack, Defense)
 - Move power and accuracy data
 - Battle simulation engine
