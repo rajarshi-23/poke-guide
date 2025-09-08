@@ -43,7 +43,7 @@ This project demonstrates advanced graph database concepts by modeling Pokemon b
 ### Installation
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/rajarshi-23/poke-guide.git
 cd poke-guide
 
 # Install dependencies
