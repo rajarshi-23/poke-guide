@@ -115,7 +115,7 @@ Visit `http://localhost:5000` to access the application.
 
 ## Future Enhancements
 
-- More Pokemon
+- More Pokemons
 - Pokemon stats integration (HP, Attack, Defense)
 - Move power and accuracy data
 - Battle simulation engine
